@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusConnect — AI Study Assistant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen bg-light-background text-light-on-background font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Persistent Dark Navy Sidebar -->
+    <aside id="app-sidebar" class="w-full lg:w-64 lg:shrink-0 bg-light-primary text-light-on-primary flex flex-col justify-between lg:min-h-screen border-b lg:border-b-0 lg:border-r border-light-primary-container">
+      <div class="flex flex-col">
+        <div class="px-6 py-5 flex items-center justify-between border-b border-light-primary-container">
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-DEFAULT bg-light-secondary flex items-center justify-center text-light-on-secondary shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            </div>
+            <div>
+              <span class="font-headline text-title-md text-light-on-primary block leading-tight">CampusConnect</span>
+              <span class="font-label text-label-sm text-light-inverse-primary">Student Hub</span>
+            </div>
+          </a>
+          <button type="button" onclick="toggleMobileNav()" aria-label="Toggle navigation" class="lg:hidden p-2 rounded-DEFAULT text-light-on-primary-container hover:bg-light-primary-container cursor-pointer">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <nav id="sidebar-nav" class="hidden lg:flex flex-col gap-1.5 p-4" aria-label="Main navigation">
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-DEFAULT text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+              <span>Dashboard</span>
+            </span>
+          </a>
+          <a href="../assignment-tracker/AssignmentTracker.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-DEFAULT text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment_turned_in</span>
+              <span>Assignments</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="../notes-sharing/NotesSharing.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-DEFAULT text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+              <span>Notes Sharing</span>
+            </span>
+          </a>
+          <a href="../study-partner-finder/StudyPartnerFinder.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-DEFAULT text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+              <span>Study Partners</span>
+            </span>
+          </a>
+          <a href="../digital-notice-board/DigitalNoticeBoard.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-DEFAULT text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+              <span>Notice Board</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums">2</span>
+          </a>
+          <a href="../ai-study-assistant/AiStudyAssistant.html" aria-current="page" class="flex items-center justify-between px-3.5 py-2.5 rounded-DEFAULT bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+              <span>AI Assistant</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-3 p-4 border-t border-light-primary-container">
+        <div class="flex items-center gap-3 px-2 py-1.5">
+          <img src="../../images/avatar_maya.jpg" alt="Maya Lin" class="w-9 h-9 rounded-full object-cover border border-light-secondary">
+          <div class="min-w-0 flex-1">
+            <p class="font-label text-label-md text-light-on-primary truncate">Maya Lin</p>
+            <p class="font-body text-body-sm text-light-inverse-primary truncate">B.S. Computer Science</p>
+          </div>
+        </div>
+        <a href="../login-signup/LoginSignup.html" class="flex items-center gap-2.5 px-3 py-2 rounded-DEFAULT text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Sign out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <header class="bg-light-surface border-b border-light-outline-variant px-6 lg:px-8 py-4 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">AI Study Assistant</h1>
+        <div class="flex items-center gap-3">
+          <div class="hidden md:flex relative items-center w-64">
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-outline absolute left-3 pointer-events-none">search</span>
+            <input type="search" placeholder="Search past chats..." class="w-full pl-9 pr-3 py-2 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface placeholder:text-light-outline font-body text-body-sm focus:border-light-secondary focus-visible:ring-2 focus-visible:ring-light-secondary focus:outline-none">
+          </div>
+          <a href="../digital-notice-board/DigitalNoticeBoard.html" aria-label="View campus notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-light-secondary absolute top-2 right-2"></span>
+          </a>
+          <div class="flex items-center gap-2.5 pl-2 border-l border-light-outline-variant">
+            <img src="../../images/avatar_maya.jpg" alt="Maya Lin" class="w-8 h-8 rounded-full object-cover">
+            <span class="hidden sm:inline font-label text-label-md text-light-on-surface">Fall 2026</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 lg:p-8 max-w-7xl w-full mx-auto grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+        <!-- Left 8 Cols: Modern Chatbot Interface -->
+        <section class="xl:col-span-8 bg-light-surface rounded-lg border border-light-outline-variant shadow-sm flex flex-col overflow-hidden">
+          <!-- Chat Header -->
+          <div class="px-6 py-4 border-b border-light-outline-variant bg-light-surface-container-low flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-DEFAULT bg-light-primary text-light-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+              </div>
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface">CampusConnect AI Tutor</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Context: CS 301 & MATH 240 Finals Prep</p>
+              </div>
+            </div>
+            <select class="px-3 py-1.5 rounded-DEFAULT bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md focus:border-light-secondary focus-visible:ring-2 focus-visible:ring-light-secondary focus:outline-none">
+              <option>CS 301: Data Structures</option>
+              <option>MATH 240: Linear Algebra</option>
+              <option>BIO 115: Cell Biology</option>
+              <option>ECON 202: Macroeconomics</option>
+            </select>
+          </div>
+
+          <!-- Chat Thread -->
+          <div id="chat-messages" class="p-6 flex flex-col gap-5">
+
+            <!-- Student Message -->
+            <div class="flex items-start justify-end gap-3">
+              <div class="max-w-xl rounded-lg rounded-tr-sm bg-light-primary text-light-on-primary px-4 py-3">
+                <p class="font-body text-body-md">Can you explain Red-Black Tree balancing in simple terms before my CS 301 lab?</p>
+              </div>
+              <img src="../../images/avatar_maya.jpg" alt="Maya Lin" class="w-8 h-8 rounded-full object-cover shrink-0">
+            </div>
+
+            <!-- AI Explanation -->
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+              </div>
+              <div class="max-w-2xl rounded-lg rounded-tl-sm bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-2.5">
+                <p class="font-body text-body-md text-light-on-surface">
+                  Think of a <strong>Red-Black Tree</strong> as a regular Binary Search Tree with color rules that stop it from leaning too far to one side:
+                </p>
+                <ul class="list-disc pl-5 font-body text-body-md text-light-on-surface-variant flex flex-col gap-1">
+                  <li><strong>Root is always black</strong> and every leaf (NIL) is black.</li>
+                  <li><strong>No two reds in a row:</strong> a red node cannot have a red parent or child.</li>
+                  <li><strong>Equal black depth:</strong> every path from a node to its leaves passes through the exact same number of black nodes.</li>
+                </ul>
+                <p class="font-body text-body-sm text-light-secondary">
+                  Tip: When an insertion creates two reds in a row, recolor if the uncle is red, or rotate if the uncle is black.
+                </p>
+              </div>
+            </div>
+
+            <!-- Student Quiz Request -->
+            <div class="flex items-start justify-end gap-3">
+              <div class="max-w-xl rounded-lg rounded-tr-sm bg-light-primary text-light-on-primary px-4 py-3">
+                <p class="font-body text-body-md">Generate a quick practice quiz on this!</p>
+              </div>
+              <img src="../../images/avatar_maya.jpg" alt="Maya Lin" class="w-8 h-8 rounded-full object-cover shrink-0">
+            </div>
+
+            <!-- AI Practice Quiz Card -->
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">quiz</span>
+              </div>
+              <div class="w-full max-w-2xl rounded-lg rounded-tl-sm bg-light-surface border border-light-secondary p-5 flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-light-secondary">Practice Quiz • Question 1 of 3</span>
+                  <span class="font-mono text-mono-sm text-light-outline">CS 301</span>
+                </div>
+                <p class="font-title text-title-md text-light-on-surface">
+                  What is the worst-case time complexity for searching a balanced Red-Black Tree with n nodes?
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button type="button" onclick="selectQuizOption(this, false)" class="text-left px-4 py-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low hover:border-light-secondary font-body text-body-md text-light-on-surface cursor-pointer">A. O(1)</button>
+                  <button type="button" onclick="selectQuizOption(this, true)" class="text-left px-4 py-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low hover:border-light-secondary font-body text-body-md text-light-on-surface cursor-pointer">B. O(log n)</button>
+                  <button type="button" onclick="selectQuizOption(this, false)" class="text-left px-4 py-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low hover:border-light-secondary font-body text-body-md text-light-on-surface cursor-pointer">C. O(n)</button>
+                  <button type="button" onclick="selectQuizOption(this, false)" class="text-left px-4 py-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low hover:border-light-secondary font-body text-body-md text-light-on-surface cursor-pointer">D. O(n log n)</button>
+                </div>
+                <p id="quiz-feedback" hidden class="font-body text-body-sm text-on-success-container bg-success-container px-3 py-2 rounded-DEFAULT">
+                  Correct! The height of a Red-Black Tree is always bounded by 2 log2(n + 1), guaranteeing O(log n) search.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Chat Input Bar -->
+          <form class="p-4 border-t border-light-outline-variant bg-light-surface-container-low flex items-center gap-3" onsubmit="event.preventDefault(); sendChatMessage();">
+            <input
+              id="chat-input"
+              type="text"
+              placeholder="Ask a question about any subject, or ask for a practice quiz..."
+              class="flex-1 px-4 py-2.5 rounded-DEFAULT bg-light-surface border border-light-outline-variant text-light-on-surface placeholder:text-light-outline font-body text-body-md focus:border-light-secondary focus-visible:ring-2 focus-visible:ring-light-secondary focus:outline-none"
+            >
+            <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors cursor-pointer shrink-0">
+              <span>Ask AI</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Right 4 Cols: Quick Prompts & Study Tools -->
+        <aside class="xl:col-span-4 flex flex-col gap-6">
+          <section class="bg-light-surface rounded-lg border border-light-outline-variant p-6 shadow-sm flex flex-col gap-4">
+            <h3 class="font-title text-title-lg text-light-on-surface">Quick study prompts</h3>
+            <div class="flex flex-col gap-2.5">
+              <button type="button" onclick="fillPrompt('Explain eigenvalues and eigenvectors with a simple 2x2 matrix example.')" class="text-left p-3.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant hover:border-light-secondary font-body text-body-md text-light-on-surface transition-colors cursor-pointer">
+                Explain eigenvalues with a 2x2 example
+              </button>
+              <button type="button" onclick="fillPrompt('Create a 5-question multiple-choice quiz on Cellular Respiration.')" class="text-left p-3.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant hover:border-light-secondary font-body text-body-md text-light-on-surface transition-colors cursor-pointer">
+                Generate a 5-question BIO 115 quiz
+              </button>
+              <button type="button" onclick="fillPrompt('Summarize the difference between fiscal and monetary policy for ECON 202.')" class="text-left p-3.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant hover:border-light-secondary font-body text-body-md text-light-on-surface transition-colors cursor-pointer">
+                Summarize fiscal vs. monetary policy
+              </button>
+            </div>
+          </section>
+
+          <section class="bg-light-primary text-light-on-primary rounded-lg p-6 shadow-sm flex flex-col gap-3">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[20px] text-light-inverse-primary" aria-hidden="true">tips_and_updates</span>
+              <h3 class="font-title text-title-lg text-light-on-primary">Study Tip</h3>
+            </div>
+            <p class="font-body text-body-md text-light-on-primary-container">
+              Pair AI explanations with your classmates' PDF cheat sheets in Notes Sharing for faster active recall before finals.
+            </p>
+          </section>
+        </aside>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobileNav() {
+      const nav = document.getElementById('sidebar-nav');
+      nav.classList.toggle('hidden');
+      nav.classList.toggle('flex');
+    }
+    function selectQuizOption(btn, isCorrect) {
+      const feedback = document.getElementById('quiz-feedback');
+      if (isCorrect) {
+        btn.className = 'text-left px-4 py-2.5 rounded-DEFAULT border border-success bg-success-container font-label text-body-md text-on-success-container cursor-pointer';
+        feedback.hidden = false;
+      } else {
+        btn.className = 'text-left px-4 py-2.5 rounded-DEFAULT border border-light-error bg-light-error-container font-body text-body-md text-light-on-error-container cursor-pointer';
+      }
+    }
+    function fillPrompt(text) {
+      document.getElementById('chat-input').value = text;
+      document.getElementById('chat-input').focus();
+    }
+    function sendChatMessage() {
+      const input = document.getElementById('chat-input');
+      const val = input.value.trim();
+      if (!val) return;
+      const container = document.getElementById('chat-messages');
+      const msg = document.createElement('div');
+      msg.className = 'flex items-start justify-end gap-3';
+      msg.innerHTML = '<div class="max-w-xl rounded-lg rounded-tr-sm bg-light-primary text-light-on-primary px-4 py-3"><p class="font-body text-body-md"></p></div><img src="../../images/avatar_maya.jpg" alt="Maya Lin" class="w-8 h-8 rounded-full object-cover shrink-0">';
+      msg.querySelector('p').textContent = val;
+      container.appendChild(msg);
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
