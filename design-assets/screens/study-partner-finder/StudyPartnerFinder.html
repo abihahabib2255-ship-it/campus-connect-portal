@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusConnect — Study Partner Finder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen bg-light-background text-light-on-background font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Persistent Dark Navy Sidebar -->
+    <aside id="app-sidebar" class="w-full lg:w-64 lg:shrink-0 bg-light-primary text-light-on-primary flex flex-col justify-between lg:min-h-screen border-b lg:border-b-0 lg:border-r border-light-primary-container">
+      <div class="flex flex-col">
+        <div class="px-6 py-5 flex items-center justify-between border-b border-light-primary-container">
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-DEFAULT bg-light-secondary flex items-center justify-center text-light-on-secondary shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            </div>
+            <div>
+              <span class="font-headline text-title-md text-light-on-primary block leading-tight">CampusConnect</span>
+              <span class="font-label text-label-sm text-light-inverse-primary">Student Hub</span>
+            </div>
+          </a>
+          <button type="button" onclick="toggleMobileNav()" aria-label="Toggle navigation" class="lg:hidden p-2 rounded-DEFAULT text-light-on-primary-container hover:bg-light-primary-container cursor-pointer">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <nav id="sidebar-nav" class="hidden lg:flex flex-col gap-1.5 p-4" aria-label="Main navigation">
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-DEFAULT text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+              <span>Dashboard</span>
+            </span>
+          </a>
+          <a href="../assignment-tracker/AssignmentTracker.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-DEFAULT text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment_turned_in</span>
+              <span>Assignments</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="../notes-sharing/NotesSharing.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-DEFAULT text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+              <span>Notes Sharing</span>
+            </span>
+          </a>
+          <a href="../study-partner-finder/StudyPartnerFinder.html" aria-current="page" class="flex items-center justify-between px-3.5 py-2.5 rounded-DEFAULT bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+              <span>Study Partners</span>
+            </span>
+          </a>
+          <a href="../digital-notice-board/DigitalNoticeBoard.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-DEFAULT text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+              <span>Notice Board</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums">2</span>
+          </a>
+          <a href="../ai-study-assistant/AiStudyAssistant.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-DEFAULT text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+              <span>AI Assistant</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-3 p-4 border-t border-light-primary-container">
+        <div class="flex items-center gap-3 px-2 py-1.5">
+          <img src="../../images/avatar_maya.jpg" alt="Maya Lin" class="w-9 h-9 rounded-full object-cover border border-light-secondary">
+          <div class="min-w-0 flex-1">
+            <p class="font-label text-label-md text-light-on-primary truncate">Maya Lin</p>
+            <p class="font-body text-body-sm text-light-inverse-primary truncate">B.S. Computer Science</p>
+          </div>
+        </div>
+        <a href="../login-signup/LoginSignup.html" class="flex items-center gap-2.5 px-3 py-2 rounded-DEFAULT text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Sign out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <header class="bg-light-surface border-b border-light-outline-variant px-6 lg:px-8 py-4 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Study Partner Finder</h1>
+        <div class="flex items-center gap-3">
+          <div class="hidden md:flex relative items-center w-64">
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-outline absolute left-3 pointer-events-none">search</span>
+            <input type="search" placeholder="Search by name or course..." class="w-full pl-9 pr-3 py-2 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface placeholder:text-light-outline font-body text-body-sm focus:border-light-secondary focus-visible:ring-2 focus-visible:ring-light-secondary focus:outline-none">
+          </div>
+          <a href="../digital-notice-board/DigitalNoticeBoard.html" aria-label="View campus notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-light-secondary absolute top-2 right-2"></span>
+          </a>
+          <div class="flex items-center gap-2.5 pl-2 border-l border-light-outline-variant">
+            <img src="../../images/avatar_maya.jpg" alt="Maya Lin" class="w-8 h-8 rounded-full object-cover">
+            <span class="hidden sm:inline font-label text-label-md text-light-on-surface">Fall 2026</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- Subject & Semester Filter Bar -->
+        <section class="bg-light-surface rounded-lg border border-light-outline-variant p-5 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+          <label class="md:col-span-4 flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Subject / Course</span>
+            <select id="filter-subject" class="px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus-visible:ring-2 focus-visible:ring-light-secondary focus:outline-none">
+              <option value="all">All Enrolled Subjects</option>
+              <option value="CS 301">CS 301 — Data Structures</option>
+              <option value="MATH 240">MATH 240 — Linear Algebra</option>
+              <option value="BIO 115">BIO 115 — Cell Biology</option>
+              <option value="ECON 202">ECON 202 — Macroeconomics</option>
+            </select>
+          </label>
+          <label class="md:col-span-3 flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Semester</span>
+            <select id="filter-semester" class="px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus-visible:ring-2 focus-visible:ring-light-secondary focus:outline-none">
+              <option value="all">Any Semester</option>
+              <option value="5">Semester 5 (Junior)</option>
+              <option value="3">Semester 3 (Sophomore)</option>
+              <option value="7">Semester 7 (Senior)</option>
+            </select>
+          </label>
+          <label class="md:col-span-3 flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Study Mode</span>
+            <select class="px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus-visible:ring-2 focus-visible:ring-light-secondary focus:outline-none">
+              <option>In-person or Online</option>
+              <option>Library Meetup</option>
+              <option>Virtual Video Call</option>
+            </select>
+          </label>
+          <div class="md:col-span-2">
+            <button type="button" onclick="applyPartnerFilters()" class="w-full py-2.5 px-4 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors cursor-pointer">
+              Find partners
+            </button>
+          </div>
+        </section>
+
+        <!-- Student Profile Cards Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch" id="partner-grid">
+
+          <article data-subject="CS 301" data-semester="5" class="bg-light-surface rounded-lg border border-light-outline-variant p-6 shadow-sm flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                  <img src="../../images/avatar_liam.jpg" alt="Liam Patel" class="w-14 h-14 rounded-full object-cover border-2 border-light-secondary-container">
+                  <div>
+                    <h2 class="font-title text-title-lg text-light-on-surface">Liam Patel</h2>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Data Science • Semester 5</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">95% Match</span>
+              </div>
+
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Prepping for CS 301 finals and LeetCode graph problems. Usually at the Science Library 2nd floor after 3 PM.
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">CS 301</span>
+                <span class="px-2.5 py-1 rounded-sm bg-light-surface-container text-light-on-surface-variant font-mono text-mono-sm">MATH 240</span>
+                <span class="px-2.5 py-1 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Library Meetup</span>
+              </div>
+            </div>
+
+            <footer class="pt-4 border-t border-light-outline-variant flex items-center justify-between gap-3">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Available Tue, Thu</span>
+              <button type="button" onclick="sendRequest(this)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+                <span>Send request</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-subject="BIO 115" data-semester="5" class="bg-light-surface rounded-lg border border-light-outline-variant p-6 shadow-sm flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                  <img src="../../images/avatar_sofia.jpg" alt="Sofia Morales" class="w-14 h-14 rounded-full object-cover border-2 border-light-secondary-container">
+                  <div>
+                    <h2 class="font-title text-title-lg text-light-on-surface">Sofia Morales</h2>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Biomedical Eng • Semester 5</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">88% Match</span>
+              </div>
+
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Looking for a lab partner to cross-check BIO 115 respiration data and quiz each other on metabolic pathways.
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">BIO 115</span>
+                <span class="px-2.5 py-1 rounded-sm bg-light-surface-container text-light-on-surface-variant font-mono text-mono-sm">CHEM 201</span>
+                <span class="px-2.5 py-1 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Hybrid</span>
+              </div>
+            </div>
+
+            <footer class="pt-4 border-t border-light-outline-variant flex items-center justify-between gap-3">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Available Mon, Wed</span>
+              <button type="button" onclick="sendRequest(this)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+                <span>Send request</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-subject="ECON 202" data-semester="3" class="bg-light-surface rounded-lg border border-light-outline-variant p-6 shadow-sm flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                  <img src="../../images/avatar_marcus.jpg" alt="Marcus Chen" class="w-14 h-14 rounded-full object-cover border-2 border-light-secondary-container">
+                  <div>
+                    <h2 class="font-title text-title-lg text-light-on-surface">Marcus Chen</h2>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Economics • Semester 3</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">84% Match</span>
+              </div>
+
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Running an evening ECON 202 & MATH 240 problem-solving group over Zoom. Happy to share past mock exams.
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">ECON 202</span>
+                <span class="px-2.5 py-1 rounded-sm bg-light-surface-container text-light-on-surface-variant font-mono text-mono-sm">MATH 240</span>
+                <span class="px-2.5 py-1 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Online</span>
+              </div>
+            </div>
+
+            <footer class="pt-4 border-t border-light-outline-variant flex items-center justify-between gap-3">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Available Evenings</span>
+              <button type="button" onclick="sendRequest(this)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+                <span>Send request</span>
+              </button>
+            </footer>
+          </article>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobileNav() {
+      const nav = document.getElementById('sidebar-nav');
+      nav.classList.toggle('hidden');
+      nav.classList.toggle('flex');
+    }
+    function applyPartnerFilters() {
+      const subject = document.getElementById('filter-subject').value;
+      const semester = document.getElementById('filter-semester').value;
+      const cards = document.querySelectorAll('#partner-grid article');
+      cards.forEach(card => {
+        const matchSub = subject === 'all' || card.dataset.subject === subject;
+        const matchSem = semester === 'all' || card.dataset.semester === semester;
+        card.hidden = !(matchSub && matchSem);
+      });
+    }
+    function sendRequest(btn) {
+      btn.disabled = true;
+      btn.className = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-DEFAULT bg-success-container text-on-success-container font-label text-label-md cursor-default';
+      btn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span><span>Request sent</span>';
+    }
+  </script>
+</body>
+</html>
